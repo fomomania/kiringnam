@@ -2,18 +2,9 @@
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
-// 배포 주소(canonical, Open Graph에 사용)
-// 우선순위: SITE_URL(직접 지정) → Vercel이 자동으로 주는 도메인 → 로컬
-const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const site =
-  process.env.SITE_URL ||
-  (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:4321');
-
-// GitHub Pages처럼 하위 경로에 배포할 때만 BASE_PATH가 필요합니다. (예: /저장소이름)
-const base = process.env.BASE_PATH || '/';
-
 export default defineConfig({
-  site,
-  base,
+  // GitHub Pages 주소. 저장소 이름이나 도메인이 바뀌면 두 값을 함께 수정하세요.
+  site: 'https://fomomania.github.io',
+  base: '/kiringnam',
   vite: { plugins: [tailwindcss()] },
 });
