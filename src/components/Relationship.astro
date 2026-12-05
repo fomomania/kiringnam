@@ -1,0 +1,25 @@
+---
+import { relationship as r } from '../data/relationship';
+import ZoomImage from './ZoomImage.astro';
+---
+
+<section id="relationship" class="relationship" aria-labelledby="relationship-title">
+  <div class="rel-grid">
+    <figure class="rel-visual">
+      <div class="rel-sticky">
+        <ZoomImage image={r.image} class="rel-image" />
+      </div>
+    </figure>
+
+    <div class="rel-text">
+      <h2 id="relationship-title" class="section-mark">RELATIONSHIP</h2>
+      {r.chapters.map((ch) => (
+        <article class:list={['chapter', 'reveal', { 'is-hand': ch.handwritten }]}>
+          <h3 lang="en">{ch.title}</h3>
+          <p class="chapter-sub">{ch.subtitle}</p>
+          <div class="chapter-body">{ch.body.map((t) => <p>{t}</p>)}</div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

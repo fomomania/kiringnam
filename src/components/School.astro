@@ -1,0 +1,104 @@
+---
+import { Utensils, Volleyball, Sun, Fish } from '@lucide/astro';
+import { school, uniforms, sportswear, buildings, places, calendar } from '../data/school';
+
+const icons = { utensils: Utensils, volleyball: Volleyball, sun: Sun, fish: Fish };
+const halves = [calendar.slice(0, 6), calendar.slice(6)];
+---
+
+<section id="school" class="school" aria-labelledby="school-title">
+  <div class="shell">
+    <header class="booklet-cover reveal">
+      <p class="section-mark">SCHOOL</p>
+      <h2 id="school-title">{school.name}</h2>
+      <dl>
+        {school.info.map((i) => (<div><dt>{i.label}</dt><dd>{i.value}</dd></div>))}
+      </dl>
+    </header>
+
+    <div class="block uniform reveal">
+      <div class="block-head">
+        <h3>교복</h3>
+        <div class="tabs" role="tablist" aria-label="교복 계절 선택">
+          {uniforms.map((u, i) => (
+            <button type="button" role="tab" id={`tab-${u.id}`} aria-controls={`panel-${u.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{u.label}</button>
+          ))}
+        </div>
+      </div>
+      <div class="tab-panels">
+        {uniforms.map((u, i) => (
+          <div class:list={['tab-panel', { 'is-active': i === 0 }]} role="tabpanel" id={`panel-${u.id}`} aria-labelledby={`tab-${u.id}`}>
+            <h4>{u.title}</h4>
+            <ul>
+              {u.items.map((item) => (
+                <li><span class={`swatch sw-${item.swatch}`} aria-hidden="true"></span><span>{item.name}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="sportswear reveal">
+      {sportswear.map((s) => (
+        <div class="sport">
+          <span class={`swatch sw-large sw-${s.swatch}`} aria-hidden="true"></span>
+          <div>
+            <h3>{s.title}</h3>
+            <ul>{s.lines.map((l) => <li>{l}</li>)}</ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="block facilities">
+      <div class="block-head reveal">
+        <h3>학교 시설</h3>
+        <p>학교는 본관과 별관으로 나뉜다.</p>
+      </div>
+      <div class="buildings">
+        {buildings.map((b) => (
+          <article class="building reveal">
+            <h4>{b.name}</h4>
+            <ul>{b.rooms.map((room) => <li>{room}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <div class="places">
+        {places.map((p) => {
+          const Icon = icons[p.icon as keyof typeof icons];
+          return (
+            <article class="place reveal">
+              <Icon size={24} stroke-width={1.25} aria-hidden="true" />
+              <h4>{p.name}</h4>
+              <p>{p.description}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="block schedule">
+      <div class="block-head reveal"><h3>학사 일정</h3></div>
+      <div class="halves">
+        {halves.map((half) => (
+          <ol class="timeline reveal">
+            {half.map((m) => (
+              <li class:list={{ 'is-feature': m.events.some((e) => e.highlight) }}>
+                <p class="month"><b>{m.month}</b>월</p>
+                <ul>
+                  {m.events.map((e) => (
+                    <li class:list={{ highlight: e.highlight }}>
+                      {e.when && <span class="when">{e.when}</span>}
+                      <span class="what">{e.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

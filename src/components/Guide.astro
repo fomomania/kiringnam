@@ -1,0 +1,21 @@
+---
+import { commands } from '../data/guide';
+---
+
+<section id="guide" class="guide" aria-labelledby="guide-title">
+  <div class="shell guide-inner">
+    <header class="reveal">
+      <p class="section-mark">GUIDE</p>
+      <h2 id="guide-title">채팅 단축어 안내</h2>
+      <p>캐릭터 채팅 이용자를 위한 간단한 사용 안내</p>
+    </header>
+    <dl class="commands reveal">
+      {commands.map((c) => (
+        <div>
+          <dt><code>{c.command}</code></dt>
+          <dd>{c.description}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

@@ -1,0 +1,20 @@
+---
+import { X, ArrowUp, Maximize2, Minimize2 } from '@lucide/astro';
+---
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<a href="#intro" id="to-top" class="to-top" aria-label="맨 위로">
+  <ArrowUp size={16} stroke-width={1.5} aria-hidden="true" /><span>TOP</span>
+</a>
+
+<dialog id="lightbox" class="lightbox" aria-label="이미지 확대 보기">
+  <div class="lb-tools">
+    <button type="button" id="lb-size" aria-pressed="false">
+      <span class="when-fit"><Maximize2 size={18} stroke-width={1.5} aria-hidden="true" />원본 크기</span>
+      <span class="when-full"><Minimize2 size={18} stroke-width={1.5} aria-hidden="true" />화면에 맞춤</span>
+    </button>
+    <button type="button" id="lb-close" autofocus><X size={20} stroke-width={1.5} aria-hidden="true" />닫기</button>
+  </div>
+  <div class="lb-stage"><img id="lb-img" alt="" /></div>
+</dialog>

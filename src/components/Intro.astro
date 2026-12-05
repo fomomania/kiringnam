@@ -1,0 +1,29 @@
+---
+import { ArrowDown } from '@lucide/astro';
+import { intro, site } from '../data/site';
+---
+
+<section id="intro" class="intro" aria-labelledby="intro-title">
+  <div class="manuscript" aria-hidden="true"></div>
+  <div class="shell intro-inner">
+    <p class="section-mark">INTRO</p>
+    <h1 id="intro-title" class="intro-title" aria-label={`「${site.title}」`}>
+      {intro.titleLines.map((line, i) => (
+        <span class="line" aria-hidden="true">
+          {i === 0 && <span class="bracket">「</span>}
+          {line.map((part) => ('hand' in part ? <span class="hand">{part.text}</span> : <Fragment>{part.text}</Fragment>))}
+          {i === intro.titleLines.length - 1 && <span class="bracket">」</span>}
+        </span>
+      ))}
+    </h1>
+    <div class="intro-copy">
+      {intro.paragraphs.map((p) => (
+        <p>{p.map((line) => <span>{line}</span>)}</p>
+      ))}
+    </div>
+  </div>
+  <a class="scroll-cue" href="#character">
+    <span>{intro.scrollLabel}</span>
+    <ArrowDown size={16} stroke-width={1.25} aria-hidden="true" />
+  </a>
+</section>

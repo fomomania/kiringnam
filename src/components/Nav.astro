@@ -1,0 +1,13 @@
+---
+import { nav } from '../data/site';
+---
+
+<header id="site-nav" class="site-nav">
+  <nav aria-label="섹션 메뉴">
+    <ul>
+      {nav.map((item) => (
+        <li><a href={`#${item.id}`} data-nav={item.id}>{item.label}</a></li>
+      ))}
+    </ul>
+  </nav>
+</header>

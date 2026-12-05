@@ -1,0 +1,32 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import { ZoomIn, ImageOff } from '@lucide/astro';
+import { asset } from '../scripts/asset';
+
+interface Props {
+  image: { file: string; width: number; height: number; alt: string };
+  class?: string;
+}
+const { image, class: className = '' } = Astro.props;
+const exists = fs.existsSync(path.resolve('public/images', image.file));
+const original = asset(`images/${image.file}`);
+const light = asset(`img/${image.file.replace(/\.png$/, '')}.webp`);
+---
+
+<div class:list={['zoom-frame', className, { 'is-missing': !exists }]} style={`aspect-ratio:${image.width}/${image.height}`}>
+  {exists && (
+    <button type="button" class="zoom-button" data-zoom={original} data-alt={image.alt} aria-label={`${image.alt} 확대해서 보기`}>
+      <picture>
+        <source srcset={light} type="image/webp" />
+        <img src={original} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" data-fallback />
+      </picture>
+      <span class="zoom-hint" aria-hidden="true"><ZoomIn size={18} stroke-width={1.5} /></span>
+    </button>
+  )}
+  <div class="zoom-missing">
+    <ImageOff size={28} stroke-width={1.2} aria-hidden="true" />
+    <p>이미지 준비 중</p>
+    <code>public/images/{image.file}</code>
+  </div>
+</div>

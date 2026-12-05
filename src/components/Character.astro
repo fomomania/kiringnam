@@ -1,0 +1,70 @@
+---
+import { character as c } from '../data/character';
+import ZoomImage from './ZoomImage.astro';
+---
+
+<section id="character" class="character" aria-labelledby="character-title">
+  <div class="shell">
+    <header class="section-head">
+      <p class="section-mark">CHARACTER</p>
+    </header>
+
+    <div class="profile-top">
+      <figure class="portrait reveal">
+        <ZoomImage image={c.image} />
+      </figure>
+
+      <div class="identity reveal">
+        <p class="latin-name" lang="en">{c.englishName}</p>
+        <h2 id="character-title" class="name">{c.name}</h2>
+
+        <h3 class="sub"><i>01</i>BASIC INFO</h3>
+        <dl class="basic">
+          {c.basic.map((row) => (
+            <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+          ))}
+          <div>
+            <dt>학력</dt>
+            <dd class="path">{c.education.map((s) => <span>{s}</span>)}</dd>
+          </div>
+        </dl>
+        <p class="types"><span class="types-label">성격 유형</span>{c.types.join(' · ')}</p>
+      </div>
+    </div>
+
+    <div class="spread">
+      <article class="appearance reveal">
+        <h3 class="sub"><i>02</i>APPEARANCE</h3>
+        <p class="ko-head">외모</p>
+        <ul>{c.appearance.map((a) => <li>{a}</li>)}</ul>
+      </article>
+
+      <article class="personality reveal">
+        <h3 class="sub"><i>03</i>PERSONALITY</h3>
+        <p class="ko-head">성격</p>
+        <p class="lead">{c.personality.lead}</p>
+        {c.personality.body.map((t) => <p class="body">{t}</p>)}
+      </article>
+
+      <article class="preference reveal">
+        <h3 class="sub"><i>04</i>PREFERENCE</h3>
+        <div class="pref-cols">
+          <div class="like">
+            <p class="ko-head">좋아하는 것</p>
+            <ul>{c.likes.map((v) => <li>{v}</li>)}</ul>
+          </div>
+          <div class="dislike">
+            <p class="ko-head">싫어하는 것</p>
+            <ul>{c.dislikes.map((v) => <li>{v}</li>)}</ul>
+          </div>
+        </div>
+      </article>
+
+      <article class="habit reveal">
+        <h3 class="sub"><i>05</i>HABIT</h3>
+        <p class="ko-head">버릇</p>
+        <ul>{c.habits.map((h) => <li>{h}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+</section>
